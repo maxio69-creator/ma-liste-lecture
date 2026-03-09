@@ -1,0 +1,686 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    background: #f5f5f0;
+    min-height: 100vh;
+    padding: 0;
+    color: #2c2816;
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+header {
+    margin-bottom: 40px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e5e5db;
+}
+
+header h1 {
+    font-size: 2rem;
+    margin-bottom: 8px;
+    font-weight: 500;
+    color: #2c2816;
+}
+
+.subtitle {
+    font-size: 0.95rem;
+    color: #706c5e;
+}
+
+.toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 32px;
+    flex-wrap: wrap;
+}
+
+.stats {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    flex: 1;
+}
+
+.stat-card {
+    min-width: 100px;
+    background: white;
+    padding: 12px 16px;
+    border-radius: 8px;
+    text-align: center;
+    border: 1px solid #e5e5db;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #2c2816;
+    margin-bottom: 2px;
+}
+
+.stat-label {
+    color: #706c5e;
+    font-size: 0.8rem;
+}
+
+.toolbar-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.btn-add {
+    white-space: nowrap;
+}
+
+.filter-section,
+.articles-section {
+    background: white;
+    padding: 24px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    border: 1px solid #e5e5db;
+}
+
+.filter-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.view-toggles {
+    display: flex;
+    gap: 4px;
+    background: #f5f5f0;
+    padding: 4px;
+    border-radius: 6px;
+}
+
+.view-toggle {
+    padding: 6px 12px;
+    border: none;
+    background: transparent;
+    color: #706c5e;
+    cursor: pointer;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-family: inherit;
+}
+
+.view-toggle span {
+    font-size: 1rem;
+}
+
+.view-toggle:hover {
+    background: white;
+    color: #2c2816;
+}
+
+.view-toggle.active {
+    background: #2c2816;
+    color: white;
+}
+
+h2 {
+    color: #2c2816;
+    margin-bottom: 0;
+    font-size: 1.25rem;
+    font-weight: 500;
+}
+
+.form-group {
+    margin-bottom: 16px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 400;
+    color: #2c2816;
+    font-size: 0.9rem;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #d4d4ca;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    background: white;
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    outline: none;
+    border-color: #a39d8b;
+    box-shadow: 0 0 0 3px rgba(163, 157, 139, 0.1);
+}
+
+.btn {
+    padding: 8px 16px;
+    border: 1px solid #d4d4ca;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all 0.15s;
+    font-weight: 400;
+    font-family: inherit;
+}
+
+.btn-primary {
+    background: #2c2816;
+    color: white;
+    border-color: #2c2816;
+}
+
+.btn-primary:hover {
+    background: #1a1710;
+    border-color: #1a1710;
+}
+
+.btn-secondary {
+    background: white;
+    color: #2c2816;
+    border-color: #d4d4ca;
+}
+
+.btn-secondary:hover {
+    background: #f5f5f0;
+    border-color: #a39d8b;
+}
+
+.btn-success {
+    background: white;
+    color: #2c2816;
+    border-color: #d4d4ca;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+}
+
+.btn-success:hover {
+    background: #f5f5f0;
+    border-color: #a39d8b;
+}
+
+.btn-danger {
+    background: white;
+    color: #c4372f;
+    border-color: #d4d4ca;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+}
+
+.btn-danger:hover {
+    background: #fef2f2;
+    border-color: #c4372f;
+}
+
+.btn-edit {
+    background: white;
+    color: #2c2816;
+    border-color: #d4d4ca;
+    padding: 8px 14px;
+    font-size: 0.875rem;
+}
+
+.btn-edit:hover {
+    background: #f5f5f0;
+    border-color: #a39d8b;
+}
+
+.filters {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filters input,
+.filters select {
+    flex: 1;
+    min-width: 180px;
+    padding: 10px 12px;
+    border: 1px solid #d4d4ca;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    background: white;
+    font-family: inherit;
+}
+
+.filters input:focus,
+.filters select:focus {
+    outline: none;
+    border-color: #a39d8b;
+    box-shadow: 0 0 0 3px rgba(163, 157, 139, 0.1);
+}
+
+.articles-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.articles-list.compact-view {
+    gap: 8px;
+}
+
+.articles-list.categories-view {
+    gap: 24px;
+}
+
+.article-card {
+    border: 1px solid #e5e5db;
+    border-left: 4px solid #e5e5db;
+    border-radius: 8px;
+    padding: 20px;
+    transition: all 0.2s;
+    background: white;
+}
+
+.article-card:hover {
+    border-color: #d4d4ca;
+    box-shadow: 0 2px 8px rgba(44, 40, 22, 0.06);
+}
+
+.article-card.read {
+    background: #fafaf8;
+    opacity: 0.9;
+}
+
+/* Compact view */
+.compact-view .article-card {
+    padding: 12px 16px;
+}
+
+.compact-view .article-header {
+    margin-bottom: 4px;
+}
+
+.compact-view .article-description,
+.compact-view .article-notes,
+.compact-view .article-meta {
+    display: none;
+}
+
+.compact-view .article-tags {
+    margin-bottom: 8px;
+}
+
+.compact-view .article-actions {
+    gap: 4px;
+}
+
+/* Category colors */
+.article-card[data-category="Technologie"] {
+    border-left-color: #3b82f6;
+}
+
+.article-card[data-category="Design"] {
+    border-left-color: #ec4899;
+}
+
+.article-card[data-category="Business"] {
+    border-left-color: #8b5cf6;
+}
+
+.article-card[data-category="Science"] {
+    border-left-color: #10b981;
+}
+
+.article-card[data-category="Culture"] {
+    border-left-color: #f59e0b;
+}
+
+.article-card[data-category="Éducation"] {
+    border-left-color: #06b6d4;
+}
+
+.article-card[data-category="Santé"] {
+    border-left-color: #ef4444;
+}
+
+.article-card[data-category="Autre"] {
+    border-left-color: #6b7280;
+}
+
+.article-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+    gap: 15px;
+}
+
+.article-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #2c2816;
+    flex: 1;
+    line-height: 1.4;
+}
+
+.article-title a {
+    color: #2c2816;
+    text-decoration: none;
+}
+
+.article-title a:hover {
+    color: #706c5e;
+}
+
+.article-status {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    font-weight: 400;
+    white-space: nowrap;
+}
+
+.status-toRead {
+    background: #fff7ed;
+    color: #9a6b3d;
+    border: 1px solid #f4e4d4;
+}
+
+.status-read {
+    background: #f0fdf4;
+    color: #4d7c5e;
+    border: 1px solid #d9f2e0;
+}
+
+.article-meta {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.85rem;
+    color: #706c5e;
+}
+
+.article-description {
+    color: #4a4639;
+    margin-bottom: 12px;
+    line-height: 1.6;
+    font-size: 0.95rem;
+}
+
+.article-notes {
+    background: #fafaf8;
+    border-left: 3px solid #d4d4ca;
+    padding: 12px;
+    margin: 12px 0;
+    color: #4a4639;
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.article-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+}
+
+.tag {
+    background: #f5f5f0;
+    color: #4a4639;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    border: 1px solid #e5e5db;
+}
+
+.tag.category-tag {
+    font-weight: 500;
+    padding: 4px 12px;
+}
+
+.tag.category-tag[data-category="Technologie"] {
+    background: #dbeafe;
+    color: #1e40af;
+    border-color: #3b82f6;
+}
+
+.tag.category-tag[data-category="Design"] {
+    background: #fce7f3;
+    color: #be185d;
+    border-color: #ec4899;
+}
+
+.tag.category-tag[data-category="Business"] {
+    background: #ede9fe;
+    color: #6b21a8;
+    border-color: #8b5cf6;
+}
+
+.tag.category-tag[data-category="Science"] {
+    background: #d1fae5;
+    color: #065f46;
+    border-color: #10b981;
+}
+
+.tag.category-tag[data-category="Culture"] {
+    background: #fef3c7;
+    color: #92400e;
+    border-color: #f59e0b;
+}
+
+.tag.category-tag[data-category="Éducation"] {
+    background: #cffafe;
+    color: #0e7490;
+    border-color: #06b6d4;
+}
+
+.tag.category-tag[data-category="Santé"] {
+    background: #fee2e2;
+    color: #991b1b;
+    border-color: #ef4444;
+}
+
+.tag.category-tag[data-category="Autre"] {
+    background: #f3f4f6;
+    color: #374151;
+    border-color: #6b7280;
+}
+
+.article-actions {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.empty-state {
+    text-align: center;
+    color: #a39d8b;
+    padding: 48px 24px;
+    font-size: 0.95rem;
+}
+
+/* Category group */
+.category-group {
+    margin-bottom: 32px;
+}
+
+.category-group-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 2px solid #e5e5db;
+}
+
+.category-color-indicator {
+    width: 4px;
+    height: 24px;
+    border-radius: 2px;
+}
+
+.category-group-title {
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #2c2816;
+    margin: 0;
+}
+
+.category-count {
+    color: #706c5e;
+    font-size: 0.9rem;
+    font-weight: 400;
+}
+
+.category-articles {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(44, 40, 22, 0.4);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(2px);
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+    animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.modal-content {
+    background: white;
+    padding: 32px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 90vh;
+    overflow-y: auto;
+    border: 1px solid #e5e5db;
+    box-shadow: 0 8px 32px rgba(44, 40, 22, 0.12);
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.close-btn {
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #a39d8b;
+    padding: 0;
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 4px;
+    transition: all 0.15s;
+}
+
+.close-btn:hover {
+    color: #2c2816;
+    background: #f5f5f0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 24px;
+}
+
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2rem;
+    }
+
+    .toolbar {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .stats {
+        width: 100%;
+    }
+
+    .toolbar-actions {
+        width: 100%;
+    }
+
+    .toolbar-actions .btn {
+        flex: 1;
+        text-align: center;
+    }
+
+    .filters {
+        flex-direction: column;
+    }
+
+    .filters input,
+    .filters select {
+        width: 100%;
+    }
+
+    .view-toggles {
+        width: 100%;
+    }
+
+    .view-toggle {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .article-header {
+        flex-direction: column;
+    }
+
+    .article-meta {
+        flex-direction: column;
+    }
+}

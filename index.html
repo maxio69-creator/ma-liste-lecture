@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ma Liste de Lecture</title>
+    <link rel="stylesheet" href="reading-list.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📚 Ma Liste de Lecture</h1>
+            <p class="subtitle">Gérez vos articles à lire facilement</p>
+        </header>
+
+        <div class="toolbar">
+            <div class="stats">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalCount">0</span>
+                    <span class="stat-label">Total</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="toReadCount">0</span>
+                    <span class="stat-label">À lire</span>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="readCount">0</span>
+                    <span class="stat-label">Lus</span>
+                </div>
+            </div>
+            <div class="toolbar-actions">
+                <button class="btn btn-secondary" onclick="app.exportData()" title="Exporter en JSON">↓ Exporter</button>
+                <label class="btn btn-secondary" title="Importer un JSON">
+                    ↑ Importer
+                    <input type="file" id="importFile" accept=".json" style="display:none" onchange="app.importData(event)">
+                </label>
+                <button class="btn btn-primary btn-add" onclick="app.openAddModal()">+ Ajouter</button>
+            </div>
+        </div>
+
+        <div class="filter-section">
+            <div class="filter-header">
+                <h2>Rechercher et filtrer</h2>
+                <div class="view-toggles">
+                    <button class="view-toggle active" data-view="list" onclick="app.changeView('list')">
+                        <span>☰</span> Liste
+                    </button>
+                    <button class="view-toggle" data-view="compact" onclick="app.changeView('compact')">
+                        <span>▤</span> Compact
+                    </button>
+                    <button class="view-toggle" data-view="categories" onclick="app.changeView('categories')">
+                        <span>■</span> Catégories
+                    </button>
+                </div>
+            </div>
+            <div class="filters">
+                <input type="text" id="searchInput" placeholder="🔍 Rechercher par titre, description, tags...">
+                <select id="statusFilter">
+                    <option value="all">Tous les statuts</option>
+                    <option value="toRead">À lire</option>
+                    <option value="read">Lu</option>
+                </select>
+                <select id="tagFilter">
+                    <option value="all">Toutes les catégories</option>
+                </select>
+                <select id="sortBy">
+                    <option value="dateAdded">Plus récents</option>
+                    <option value="dateAddedOld">Plus anciens</option>
+                    <option value="title">Titre A-Z</option>
+                    <option value="titleDesc">Titre Z-A</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="articles-section">
+            <h2>Mes articles (<span id="displayedCount">0</span>)</h2>
+            <div id="articlesList" class="articles-list">
+                <p class="empty-state">Aucun article pour le moment. Ajoutez votre premier article ci-dessus!</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Ajouter un article</h2>
+                <button class="close-btn" onclick="closeAddModal()">&times;</button>
+            </div>
+            <form id="addArticleForm">
+                <div class="form-group">
+                    <label for="articleUrl">URL *</label>
+                    <input type="url" id="articleUrl" placeholder="https://example.com/article" required>
+                </div>
+                <div class="form-group">
+                    <label for="articleTitle">Titre *</label>
+                    <input type="text" id="articleTitle" placeholder="Titre de l'article" required>
+                </div>
+                <div class="form-group">
+                    <label for="articleDescription">Description</label>
+                    <textarea id="articleDescription" placeholder="Courte description de l'article" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="articleCategory">Catégorie principale *</label>
+                    <select id="articleCategory" required>
+                        <option value="">Sélectionner une catégorie</option>
+                        <option value="Technologie">Technologie</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                        <option value="Science">Science</option>
+                        <option value="Culture">Culture</option>
+                        <option value="Éducation">Éducation</option>
+                        <option value="Santé">Santé</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="articleTags">Tags supplémentaires (séparés par des virgules)</label>
+                    <input type="text" id="articleTags" placeholder="JavaScript, Web Development, Tutorial">
+                </div>
+                <div class="form-group">
+                    <label for="articleNotes">Notes personnelles</label>
+                    <textarea id="articleNotes" placeholder="Vos notes sur cet article" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeAddModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Ajouter</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="editModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Modifier l'article</h2>
+                <button class="close-btn" onclick="closeEditModal()">&times;</button>
+            </div>
+            <form id="editArticleForm">
+                <input type="hidden" id="editArticleId">
+                <div class="form-group">
+                    <label for="editArticleUrl">URL *</label>
+                    <input type="url" id="editArticleUrl" required>
+                </div>
+                <div class="form-group">
+                    <label for="editArticleTitle">Titre *</label>
+                    <input type="text" id="editArticleTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="editArticleDescription">Description</label>
+                    <textarea id="editArticleDescription" rows="2"></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="editArticleCategory">Catégorie principale *</label>
+                    <select id="editArticleCategory" required>
+                        <option value="Technologie">Technologie</option>
+                        <option value="Design">Design</option>
+                        <option value="Business">Business</option>
+                        <option value="Science">Science</option>
+                        <option value="Culture">Culture</option>
+                        <option value="Éducation">Éducation</option>
+                        <option value="Santé">Santé</option>
+                        <option value="Autre">Autre</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="editArticleTags">Tags supplémentaires</label>
+                    <input type="text" id="editArticleTags">
+                </div>
+                <div class="form-group">
+                    <label for="editArticleNotes">Notes personnelles</label>
+                    <textarea id="editArticleNotes" rows="2"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-secondary" onclick="closeEditModal()">Annuler</button>
+                    <button type="submit" class="btn btn-primary">Enregistrer</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="reading-list.js"></script>
+</body>
+</html>
